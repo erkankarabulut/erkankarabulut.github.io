@@ -68,14 +68,14 @@ layout: default
             {% if pub.abstract and pub.abstract != '' %}
             <details class="publication-details">
                 <summary class="publication-summary">
-                    <span class="publication-text">{{ pub.title }}</span>
+                    <span class="publication-text">{{ pub.title | replace: 'Erkan Karabulut', '<strong>Erkan Karabulut</strong>' }}</span>
                     <span class="abstract-toggle">Abstract</span>
                     <a target="_blank" href="{{ pub.link }}" class="publication-link" onclick="event.stopPropagation();">PDF</a>
                 </summary>
                 <p class="publication-abstract">{{ pub.abstract }}</p>
             </details>
             {% else %}
-            <span class="publication-text">{{ pub.title }}</span>
+            <span class="publication-text">{{ pub.title | replace: 'Erkan Karabulut', '<strong>Erkan Karabulut</strong>' }}</span>
             <a target="_blank" href="{{ pub.link }}" class="publication-link">PDF</a>
             {% endif %}
         </li>

@@ -60,7 +60,7 @@
    ============================================================ */
 
 .blog-post-content {
-  font-size: var(--text-lg);
+  font-size: 1.125rem;
   line-height: 1.7;
   color: var(--text);
 }
@@ -189,6 +189,120 @@
 .centered-table td {
   text-align: center;
   min-width: 80px;
+}
+
+.blog-post-content p.image-caption {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: calc(-1 * var(--s3));
+}
+
+.blog-post-content p.image-caption a {
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Notebook Cells (code + output)
+   ============================================================ */
+
+.blog-post-content .highlighter-rouge:has(+ .nb-output) pre {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+html .blog-post-content .highlight .err {
+  color: inherit;
+  background: none;
+  font-weight: normal;
+}
+
+.nb-output {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: var(--s2);
+  overflow-x: auto;
+}
+
+.blog-post-content .nb-output img {
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+.blog-post-content .nb-output img + table,
+.blog-post-content .nb-output pre + table {
+  margin-top: var(--s2);
+}
+
+.blog-post-content .nb-output table {
+  width: auto;
+  margin: 0 auto;
+}
+
+.blog-post-content .nb-output pre.nb-stream {
+  margin: 0 0 var(--s1);
+  padding: 0;
+  border: none;
+  background: none;
+  color: #3B3836;
+  white-space: pre;
+}
+
+.nb-output pre.nb-stream:only-child {
+  margin-bottom: 0;
+}
+
+.blog-post-content pre code {
+  background: none;
+}
+
+.blog-post-content li {
+  overflow-wrap: anywhere;
+}
+
+.blog-post-content p.nb-hint {
+  display: none;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: #6C6A68;
+  text-align: left;
+  margin: 0 0 var(--s1);
+}
+
+@media (max-width: 600px) {
+  .blog-post-content p.nb-hint {
+    display: block;
+  }
+}
+
+.nb-output.nb-widget {
+  overflow: visible;
+}
+
+.nb-widget .nb-scale {
+  width: 960px;
+}
+
+.blog-post-content p.nb-src {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: left;
+  margin-top: var(--s1);
+  margin-bottom: var(--s4);
+}
+
+.blog-post-content p.nb-src a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.blog-post-content p.nb-src a:hover code {
+  color: var(--link);
 }
 
 /* ============================================================

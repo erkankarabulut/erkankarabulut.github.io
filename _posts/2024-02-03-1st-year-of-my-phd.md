@@ -9,7 +9,7 @@ figuring out what I want to do, taking responsibility for students. And the nega
 life, the darkest months of the Netherlands.'
 ---
 
-Lab 42. Image source: https://campus.uva.nl/science-park/lab42/lab42.html
+<p class="image-caption">Lab 42. Image source: <a href="https://campus.uva.nl/science-park/lab42/lab42.html" target="_blank">campus.uva.nl</a></p>
 
 # Scribbles around the first year as a PhD student
 

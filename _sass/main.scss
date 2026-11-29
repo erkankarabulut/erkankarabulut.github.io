@@ -3,13 +3,14 @@
    ============================================================ */
 
 :root {
-  --bg:         #ffffff;
-  --bg-subtle:  #f4f4f4;
-  --text:       #111111;
-  --text-muted: #444444;
-  --border:     #d0d0d0;
-  --link:       #1a4a7a;
-  --link-hover: #0d2f52;
+  --bg:         #FAF8F3;
+  --bg-subtle:  #F2EEE5;
+  --text:       #1E1C18;
+  --text-muted: #5C5850;
+  --border:     #DDD7CB;
+  --link:       #963C30;
+  --link-hover: #BE503E;
+  --accent:     #BE503E;
 
   --font-body: Georgia, "Times New Roman", serif;
   --font-ui:   -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -37,13 +38,14 @@
    ============================================================ */
 
 [data-theme="dark"] {
-  --bg:         #111111;
-  --bg-subtle:  #1c1c1c;
-  --text:       #f0f0f0;
-  --text-muted: #aaaaaa;
-  --border:     #333333;
-  --link:       #7ab8dc;
-  --link-hover: #a5d0ec;
+  --bg:         #1E1D1A;
+  --bg-subtle:  #27251F;
+  --text:       #DCD6CB;
+  --text-muted: #A59F93;
+  --border:     #3A3732;
+  --link:       #E08A6E;
+  --link-hover: #EBA488;
+  --accent:     #D06A58;
 }
 
 /* ============================================================
@@ -158,7 +160,7 @@ pre code {
    ============================================================ */
 
 nav {
-  background: var(--bg);
+  background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
   transition: background var(--transition), border-color var(--transition);
 }
@@ -184,14 +186,19 @@ nav {
 .nav-item {
   font-family: var(--font-ui);
   font-size: var(--text-base);
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--text);
   text-decoration: none;
   transition: color var(--transition);
 }
 
-.nav-item:hover {
+.nav-item:hover,
+.nav-item.active {
   color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
 /* ============================================================
@@ -255,6 +262,7 @@ nav {
 }
 
 .bio-photo {
+  border: 1px solid var(--border);
   width: 160px;
   height: 160px;
   border-radius: 50%;
@@ -272,13 +280,13 @@ nav {
 .bio-links a {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--link);
   text-decoration: none;
   line-height: 1.9;
 }
 
 .bio-links a:hover {
-  color: var(--text);
+  color: var(--link-hover);
 }
 
 .bio-name {
@@ -321,18 +329,20 @@ nav {
 
 .section-row h2 {
   margin-bottom: 0;
+  border-bottom-color: var(--accent);
+  padding-bottom: 0.2rem;
 }
 
 .section-see-all {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  color: var(--text-muted);
+  color: var(--link);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .section-see-all:hover {
-  color: var(--text);
+  color: var(--link-hover);
   text-decoration: none;
 }
 
@@ -360,16 +370,15 @@ nav {
   content: "–";
   position: absolute;
   left: 0;
-  color: var(--border);
+  color: var(--accent);
 }
 
 .content-list li a {
-  color: var(--text);
-  text-decoration-color: var(--border);
+  color: var(--link);
 }
 
 .content-list li a:hover {
-  color: var(--link);
+  color: var(--link-hover);
 }
 
 .post-date {
@@ -410,7 +419,7 @@ nav {
   content: "–";
   position: absolute;
   left: 0;
-  color: var(--border);
+  color: var(--accent);
 }
 
 .publication-text {
@@ -434,6 +443,7 @@ nav {
   vertical-align: middle;
   white-space: nowrap;
   cursor: pointer;
+  background: var(--bg-subtle);
   transition: color var(--transition), border-color var(--transition);
 }
 
@@ -583,7 +593,7 @@ nav {
     font-family: var(--font-ui);
     font-size: var(--text-sm);
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--link);
     text-decoration: none;
     border: 1px solid var(--border);
     border-radius: 2rem;
@@ -592,11 +602,43 @@ nav {
   }
 
   .bio-links a:hover {
-    color: var(--text);
-    border-color: var(--text-muted);
+    color: var(--link-hover);
+    border-color: var(--link);
   }
 
   h2 {
     margin-top: var(--s4);
   }
+}
+
+/* ============================================================
+   Accent and small-screen text
+   ============================================================ */
+
+::selection {
+  background: rgba(190, 80, 62, 0.18);
+}
+
+@media (max-width: 600px) {
+  .bio-text p,
+  .content-list li,
+  .publication-item,
+  .blog-post-content p {
+    text-align: left;
+  }
+}
+
+[data-theme="dark"] body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--s4) 0;
+}
+
+.section-see-all::after {
+  content: " →";
 }

@@ -2,7 +2,7 @@
     <div class="nav-inner">
         <div class="nav-links">
             {% for item in site.data.navigation %}
-            <a href="{{ item.link }}" {% if item.target %}target="{{item.target}}"{% endif %} class="nav-item">{{ item.name }}</a>
+            <a href="{{ item.link }}" {% if item.target %}target="{{item.target}}"{% endif %} class="nav-item{% if item.link == '/' %}{% if page.url == '/' or page.url == '/index.html' %} active{% endif %}{% elsif page.url contains item.link %} active{% endif %}">{{ item.name }}</a>
             {% endfor %}
         </div>
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">

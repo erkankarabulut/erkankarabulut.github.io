@@ -21,14 +21,14 @@ permalink: /publications/
                     {% if item.abstract and item.abstract != '' %}
                     <details class="publication-details">
                         <summary class="publication-summary">
-                            <span class="publication-text">{{ item.title }}</span>
+                            <span class="publication-text">{{ item.title | replace: 'Erkan Karabulut', '<strong>Erkan Karabulut</strong>' }}</span>
                             <span class="abstract-toggle">Abstract</span>
                             <a target="_blank" href="{{ item.link }}" class="publication-link" onclick="event.stopPropagation();">PDF</a>
                         </summary>
                         <p class="publication-abstract">{{ item.abstract }}</p>
                     </details>
                     {% else %}
-                    <span class="publication-text">{{ item.title }}</span>
+                    <span class="publication-text">{{ item.title | replace: 'Erkan Karabulut', '<strong>Erkan Karabulut</strong>' }}</span>
                     <a target="_blank" href="{{ item.link }}" class="publication-link">PDF</a>
                     {% endif %}
                 </li>
